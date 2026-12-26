@@ -1,0 +1,21 @@
+{
+  "apps": [
+    {
+      "id": "tempo",
+      "name": "Tempo Chess",
+      "description": "Personal chess training backend (Go + SQLite)",
+      "dir": "~/tempo",
+      "envFile": "~/tempo/backend/.env",
+      "logFile": "~/tempo/backend/tempo-api.log",
+      "healthUrl": "http://127.0.0.1:8080/healthz",
+      "branch": "main",
+      "restartAction": "restart",
+      "actions": [
+        { "id": "deploy", "label": "Deploy / Update", "cmd": "./backend/scripts/update-backend.sh" },
+        { "id": "restart", "label": "Restart", "cmd": "./backend/scripts/update-backend.sh --force" },
+        { "id": "seed", "label": "Re-seed DB", "cmd": "./backend/scripts/update-backend.sh --seed" },
+        { "id": "backup", "label": "Backup DB", "cmd": "./backend/bin/tempo-backup -db ./backend/data/tempo.db" }
+      ]
+    }
+  ]
+}
